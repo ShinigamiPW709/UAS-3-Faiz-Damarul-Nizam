@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hitung Gaji Karyawan</title>
+  </head>
+  <body>
+    <h2>Hitung Gaji Karyawan</h2>
+
+    <table border="1">
+      <tr>
+        <th>INPUTAN</th>
+        <th>OUTPUT</th>
+      </tr>
+      <tr>
+        <td>
+          <h3>Hitung Gaji Karyawan</h3>
+          <label>Gaji Pokok (Rp):</label>
+          <input type="number" id="gajiPokok" /><br /><br />
+
+          <label>Jumlah Jam Lembur:</label>
+          <input type="number" id="jamLembur" /><br /><br />
+
+          <button onclick="hitungGaji()">Hitung Gaji</button>
+        </td>
+        <td>
+          <div id="output">
+            <p>
+              <strong>Gaji Pokok:</strong>
+              <span id="outputGajiPokok">Rp 0</span>
+            </p>
+            <p>
+              <strong>Total Gaji Lembur:</strong>
+              <span id="outputTotalLembur">Rp 0</span>
+            </p>
+            <p>
+              <strong>Gaji Kotor:</strong>
+              <span id="outputGajiKotor">Rp 0</span>
+            </p>
+            <p><strong>Pajak:</strong> <span id="outputPajak">Rp 0</span></p>
+            <p>
+              <strong>Gaji Bersih:</strong>
+              <span id="outputGajiBersih">Rp 0</span>
+            </p>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <script>
+      function hitungGaji() {
+        let gajiPokok = parseInt(document.getElementById("gajiPokok").value);
+        let jamLembur = parseInt(document.getElementById("jamLembur").value);
+
+        if (isNaN(gajiPokok) || isNaN(jamLembur)) {
+          alert("Mohon isi semua field dengan angka yang valid!");
+          return;
+        }
+
+        let totalGajiLembur = jamLembur * 20000;
+
+        let gajiKotor = gajiPokok + totalGajiLembur;
+
+        let pajak = 0;
+        if (gajiKotor < 5000000) {
+          pajak = gajiKotor * 0.05; // 5%
+        } else if (gajiKotor >= 5000000 && gajiKotor <= 10000000) {
+          pajak = gajiKotor * 0.1; // 10%
+        } else if (gajiKotor > 10000000) {
+          pajak = gajiKotor * 0.15; // 15%
+        }
+
+        let gajiBersih = gajiKotor - pajak;
+
+        document.getElementById("outputGajiPokok").textContent =
+          "Rp " + gajiPokok.toLocaleString("id-ID");
+        document.getElementById("outputTotalLembur").textContent =
+          "Rp " + totalGajiLembur.toLocaleString("id-ID");
+        document.getElementById("outputGajiKotor").textContent =
+          "Rp " + gajiKotor.toLocaleString("id-ID");
+        document.getElementById("outputPajak").textContent =
+          "Rp " + pajak.toLocaleString("id-ID");
+        document.getElementById("outputGajiBersih").textContent =
+          "Rp " + gajiBersih.toLocaleString("id-ID");
+      }
+    </script>
+  </body>
+</html>
